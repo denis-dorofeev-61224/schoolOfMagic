@@ -1,21 +1,24 @@
 package ru.hogwarts.school.model;
 import java.util.Objects;
-import jakarta.persistence.*;  // ← ДОБАВляем новый ныжный нам импорт после внедрения JPA DepIn
+import jakarta.persistence.*;
 
-@Entity  // ← ДОБАВИТЬ шаг3.2
+@Entity
 public class Student {
-    @Id  // и тут
-    @GeneratedValue(strategy = GenerationType.IDENTITY)  //добавили тут шаг3.2
-
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
     private int age;
-    private String additionalSkills;  // Новое поле!
-    // ДОБАВляем пустой конструктор аналогично
+    private String additionalSkills;
+
+    @ManyToOne
+    @JoinColumn(name = "faculty_id")
+    private Faculty faculty;
+
     public Student() {
     }
 
-    // Конструктор со всеми полями
+    // Конструктор БЕЗ факультета (для обратной совместимости)
     public Student(Long id, String name, int age, String additionalSkills) {
         this.id = id;
         this.name = name;
@@ -23,41 +26,29 @@ public class Student {
         this.additionalSkills = additionalSkills;
     }
 
+    // Новый конструктор С факультетом
+    public Student(Long id, String name, int age, String additionalSkills, Faculty faculty) {
+        this.id = id;
+        this.name = name;
+        this.age = age;
+        this.additionalSkills = additionalSkills;
+        this.faculty = faculty;
+    }
+
     // Геттеры
-    public Long getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public int getAge() {
-        return age;
-    }
-
-    public String getAdditionalSkills() {
-        return additionalSkills;
-    }
+    public Long getId() { return id; }
+    public String getName() { return name; }
+    public int getAge() { return age; }
+    public String getAdditionalSkills() { return additionalSkills; }
+    public Faculty getFaculty() { return faculty; }
 
     // Сеттеры
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public void setId(Long id) { this.id = id; }
+    public void setName(String name) { this.name = name; }
+    public void setAge(int age) { this.age = age; }
+    public void setAdditionalSkills(String additionalSkills) { this.additionalSkills = additionalSkills; }
+    public void setFaculty(Faculty faculty) { this.faculty = faculty; }
 
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void setAge(int age) {
-        this.age = age;
-    }
-
-    public void setAdditionalSkills(String additionalSkills) {
-        this.additionalSkills = additionalSkills;
-    }
-
-    // equals и hashCode
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -74,7 +65,6 @@ public class Student {
         return Objects.hash(id, name, age, additionalSkills);
     }
 
-    // toString
     @Override
     public String toString() {
         return "Student{" +
@@ -82,6 +72,7 @@ public class Student {
                 ", name='" + name + '\'' +
                 ", age=" + age +
                 ", additionalSkills='" + additionalSkills + '\'' +
+                ", faculty=" + (faculty != null ? faculty.getName() : "null") +
                 '}';
     }
 }

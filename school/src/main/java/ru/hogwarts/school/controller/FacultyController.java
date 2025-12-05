@@ -72,4 +72,10 @@ public class FacultyController {
     public List<Faculty> getFacultiesByColor(@RequestParam String color) {
         return facultyService.getFacultiesByColor(color);
     }
+    //добавляем эндпойнт
+    @GetMapping("/by-color-or-name")
+    public List<Faculty> getFacultiesByColorOrName(@RequestParam String colorOrName) {
+        return facultyService.getFacultiesByColorOrName(colorOrName);
+    }
+
 }

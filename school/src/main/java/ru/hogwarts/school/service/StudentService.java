@@ -106,4 +106,9 @@ public class StudentService {
         return studentRepository.findByAge(age);
         // ↑↑↑ ШАГ 4: ЗАМЕНЯЕМ stream фильтрацию на метод репозитория ↑↑↑
     }
+    //ДОБАВЛЯЕМ МЕТОД ТАКОЙ
+    public List<Student> getStudentsByAgeBetween(int minAge, int maxAge) {
+        return studentRepository.findByAgeBetween(minAge, maxAge);
+    }
+
 }

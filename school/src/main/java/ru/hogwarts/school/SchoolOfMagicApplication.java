@@ -14,7 +14,5 @@ public class SchoolOfMagicApplication {
 		System.out.println(" Welcome in a school of magic, my new young Padawan!!");
 		System.out.println("======================================================");
 
-
 	}
-
 }

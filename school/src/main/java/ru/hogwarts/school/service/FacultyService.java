@@ -106,4 +106,9 @@ public class FacultyService {
         return facultyRepository.findByColorIgnoreCase(color);
         // ↑↑↑ ШАГ 4: ЗАМЕНЯЕМ stream фильтрацию на метод репозитория ↑↑↑
     }
+    // ДОбавляем метод
+    public List<Faculty> getFacultiesByColorOrName(String colorOrName) {
+        return facultyRepository.findByNameIgnoreCaseOrColorIgnoreCase(colorOrName, colorOrName);
+    }
+
 }

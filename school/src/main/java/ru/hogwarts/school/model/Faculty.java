@@ -1,55 +1,52 @@
 package ru.hogwarts.school.model;
 import java.util.Objects;
-import jakarta.persistence.*;//импорт после обновления зависимостей JPA
+import java.util.List;
+import jakarta.persistence.*;
 
 @Entity
 public class Faculty {
 
-    @Id  // ← ДОБАВляем аннотацию
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-
     private Long id;
     private String name;
     private String color;
 
-    // ДОБАВляем  ПУСТОЙ КОНСТРУКТОР!
+    // ДОБАВляем  ЭТИ ДВЕ СТРОЧКИ-это нам для связи
+    @OneToMany(mappedBy = "faculty")
+    private List<Student> students;
+
     public Faculty() {
     }
 
-    // Конструктор со всеми полями
+    // Конструктор без студентов (для обратной совместимости)
     public Faculty(Long id, String name, String color) {
         this.id = id;
         this.name = name;
         this.color = color;
     }
 
+    // Новый конструктор со студентами (необязательно, но можно добавить для подстраховки)
+    public Faculty(Long id, String name, String color, List<Student> students) {
+        this.id = id;
+        this.name = name;
+        this.color = color;
+        this.students = students;
+    }
+
     // Геттеры
-    public Long getId() {
-        return id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getColor() {
-        return color;
-    }
+    public Long getId() { return id; }
+    public String getName() { return name; }
+    public String getColor() { return color; }
+    public List<Student> getStudents() { return students; }  // ДОБАВЬ ЭТОТ ГЕТТЕР
 
     // Сеттеры
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public void setId(Long id) { this.id = id; }
+    public void setName(String name) { this.name = name; }
+    public void setColor(String color) { this.color = color; }
+    public void setStudents(List<Student> students) { this.students = students; }
+    //добавили этот сеттер)))
 
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public void setColor(String color) {
-        this.color = color;
-    }
-
-    // equals и hashCode
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -65,13 +62,14 @@ public class Faculty {
         return Objects.hash(id, name, color);
     }
 
-    // toString
+    // toString - обновляем
     @Override
     public String toString() {
         return "Faculty{" +
                 "id=" + id +
                 ", name='" + name + '\'' +
                 ", color='" + color + '\'' +
+                ", studentsCount=" + (students != null ? students.size() : 0) +
                 '}';
     }
 }
